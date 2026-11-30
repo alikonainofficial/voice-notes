@@ -43,9 +43,9 @@
 - [x] 6.1 CI that can fail (replaces the old workflow)
 - [x] 7.1 Production server: `/health`, config, Render blueprint
 - [x] 7.2 Client deploy to GitHub Pages and wake-up UX
-- [ ] 7.3 🧑 MANUAL: create accounts, deploy, verify
-- [ ] 8.1 README, LICENSE and demo GIF placeholder
-- [ ] 8.2 🧑 MANUAL: rename the repo and update links
+- [x] 7.3 🧑 MANUAL: create accounts, deploy, verify
+- [x] 8.1 README, LICENSE and demo GIF placeholder
+- [x] 8.2 🧑 MANUAL: rename the repo and update links
 
 ---
 
@@ -390,4 +390,28 @@ _Add an entry whenever reality differs from this plan: date, step, what changed,
   - **Space shortcut** is also blocked until the server is up.
   - **Checked** with a `VITE_BASE=/speechify/` build: favicon, JS, CSS and the worklet all resolve under the base path.
 - **2026-11-26 · Node 22 (owner-approved change to rule 7):** Node 20 reached end-of-life in April 2026, so the owner approved moving to Node 22 (an LTS line) before the first deploy. `.nvmrc` → `22` (used by CI and the Pages build) and `NODE_VERSION` → `"22"` in `render.yaml`. No code changes were needed; local checks were already running on Node 22.
+- **2026-11-26 · 7.3 finding:** on the live demo, the first **Enhance with AI** click returned 502 (`AI_FAILED`) and a second click worked. It couldn't be reproduced locally: 12 of 12 real Gemini calls succeeded in 0.8–4.4 s. The server didn't log why an AI call failed, so the cause on Render (a transient Gemini 5xx, a slow first call on a just-woken free instance, or an off-format answer) is unknown. Fix (test-first): the enhancer retries once for `UPSTREAM` and `INVALID_OUTPUT`. Both attempts share the 15 s deadline; `QUOTA` and `TIMEOUT` are not retried. Each failed attempt is logged with its code and a short reason (Gemini HTTP status and message, or the schema fields that failed), never the transcript or the key. Not a plan step: committed as its own `fix(server)` commit.
+- **2026-11-30 · 7.3 (owner):**
+  - **Deployed.** The Gemini key was created and the Render Blueprint `voice-notes` deployed from `main`. The server is at `https://voice-notes-server-vg2y.onrender.com` and the client at `https://alikonainofficial.github.io/speechify/`. The Pages source is GitHub Actions, with the repository variable `VITE_SERVER_URL` set. The first Pages run after the merge failed as designed (variable not set yet); the manual run succeeded.
+  - **Claude's checks** (built-in browser on the owner's Mac, Pages origin): `/health` ok; the bundle points at the Render URL; the worklet, CSS and favicon load under `/speechify/`; `/api/config` reports `aiEnabled: true` across origins; Record is enabled once connected.
+  - **Owner's checks:** the full live checklist in desktop browsers and on a phone (recording, live text, save, AI enhance, 60 s auto-stop, mic indicator, a second simultaneous user) is reported done. One issue was seen: the first **Enhance with AI** click returned 502 and the second worked. Fixed on `improvement-plan` in `e6742ef` (see the 7.3 finding above); it is live only after that is merged to `main`.
+  - **Not stored locally any more.** The owner's local clone (and its `server/.env`) was deleted on purpose with the old local folder; keys now live only in Render. Local development needs a fresh clone and a new `server/.env`.
+- **2026-11-30 · 8.1:**
+  - **README:** written from the code, not from memory: the event table matches the `session.js` header, and the env table matches `config.js` and `.env.example`. The live-demo link and repo URLs still say `speechify` until the 8.2 rename. The demo GIF is an HTML-comment placeholder, so nothing broken shows until the owner records `docs/demo.gif`. The Origin line is kept, as recommended.
+  - **Findings status** (definition of done), all fixed:
+    - V1: 0.1 + 0.2
+    - V2: 6.1
+    - V3: the supplied suites were replaced in 1.1, and their real failures are fixed and covered (record toggle and Copied in 4.3/4.4; stop or disconnect without a transcriber and invalid config in 2.4)
+    - V4: 1.1 (the repo name follows in 8.2)
+    - V5, V6: 3.1
+    - V7, V8: 2.3 + 2.4
+    - V9: 4.1
+    - V10: 2.4
+    - V11: 2.5
+    - V12: 1.1, 1.2, 2.3, 3.2
+    - V13: 4.3
+- **2026-11-30 · 8.2:**
+  - **Done by the owner:** renamed the repository to `voice-notes` and re-ran the Pages workflow. The live demo is now at `https://alikonainofficial.github.io/voice-notes/`, and its assets and worklet resolve under `/voice-notes/` (checked in the built-in browser: Ready, Record enabled). `ALLOWED_ORIGINS` is unchanged.
+  - **Done by Claude:** the README badge, demo and clone links now use the new name. The working copy's remote now points at `alikonainofficial/voice-notes.git`. There is no local clone on the owner's machine to update.
+  - **Owner to-do:** update the links in the GitHub profile README (`alikonainofficial/alikonainofficial`) and on the portfolio site.
 
