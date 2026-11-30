@@ -1,10 +1,10 @@
 # Voice Notes
 
-[![CI](https://github.com/alikonainofficial/speechify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alikonainofficial/speechify/actions/workflows/ci.yml)
+[![CI](https://github.com/alikonainofficial/voice-notes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alikonainofficial/voice-notes/actions/workflows/ci.yml)
 
 Speak, watch your words appear as you talk, and keep the result as a note, with an optional AI clean-up.
 
-**Live demo:** https://alikonainofficial.github.io/speechify/
+**Live demo:** https://alikonainofficial.github.io/voice-notes/
 
 The server runs on a free plan and sleeps when nobody uses it. The first visit after a quiet spell shows a "waking up" banner for up to a minute. Recordings are limited to 60 seconds and a few minutes per day.
 
@@ -72,7 +72,7 @@ Errors are JSON: `{ error: { code, message } }`.
 Requirements: Node 22 (see `.nvmrc`), a [Deepgram](https://console.deepgram.com) API key, and optionally a [Gemini](https://aistudio.google.com/) API key.
 
 ```bash
-git clone https://github.com/alikonainofficial/speechify.git voice-notes
+git clone https://github.com/alikonainofficial/voice-notes.git voice-notes
 cd voice-notes
 npm --prefix server ci && npm --prefix client ci
 cp server/.env.example server/.env   # then add your keys

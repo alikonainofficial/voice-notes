@@ -45,7 +45,7 @@
 - [x] 7.2 Client deploy to GitHub Pages and wake-up UX
 - [x] 7.3 🧑 MANUAL: create accounts, deploy, verify
 - [x] 8.1 README, LICENSE and demo GIF placeholder
-- [ ] 8.2 🧑 MANUAL: rename the repo and update links
+- [x] 8.2 🧑 MANUAL: rename the repo and update links
 
 ---
 
@@ -410,4 +410,8 @@ _Add an entry whenever reality differs from this plan: date, step, what changed,
     - V11: 2.5
     - V12: 1.1, 1.2, 2.3, 3.2
     - V13: 4.3
+- **2026-11-30 · 8.2:**
+  - **Done by the owner:** renamed the repository to `voice-notes` and re-ran the Pages workflow. The live demo is now at `https://alikonainofficial.github.io/voice-notes/`, and its assets and worklet resolve under `/voice-notes/` (checked in the built-in browser: Ready, Record enabled). `ALLOWED_ORIGINS` is unchanged.
+  - **Done by Claude:** the README badge, demo and clone links now use the new name. The working copy's remote now points at `alikonainofficial/voice-notes.git`. There is no local clone on the owner's machine to update.
+  - **Owner to-do:** update the links in the GitHub profile README (`alikonainofficial/alikonainofficial`) and on the portfolio site.
 
