@@ -44,7 +44,7 @@
 - [x] 7.1 Production server: `/health`, config, Render blueprint
 - [x] 7.2 Client deploy to GitHub Pages and wake-up UX
 - [x] 7.3 🧑 MANUAL: create accounts, deploy, verify
-- [ ] 8.1 README, LICENSE and demo GIF placeholder
+- [x] 8.1 README, LICENSE and demo GIF placeholder
 - [ ] 8.2 🧑 MANUAL: rename the repo and update links
 
 ---
@@ -396,4 +396,18 @@ _Add an entry whenever reality differs from this plan: date, step, what changed,
   - **Claude's checks** (built-in browser on the owner's Mac, Pages origin): `/health` ok; the bundle points at the Render URL; the worklet, CSS and favicon load under `/speechify/`; `/api/config` reports `aiEnabled: true` across origins; Record is enabled once connected.
   - **Owner's checks:** the full live checklist in desktop browsers and on a phone (recording, live text, save, AI enhance, 60 s auto-stop, mic indicator, a second simultaneous user) is reported done. One issue was seen: the first **Enhance with AI** click returned 502 and the second worked. Fixed on `improvement-plan` in `e6742ef` (see the 7.3 finding above); it is live only after that is merged to `main`.
   - **Not stored locally any more.** The owner's local clone (and its `server/.env`) was deleted on purpose with the old local folder; keys now live only in Render. Local development needs a fresh clone and a new `server/.env`.
+- **2026-11-30 · 8.1:**
+  - **README:** written from the code, not from memory: the event table matches the `session.js` header, and the env table matches `config.js` and `.env.example`. The live-demo link and repo URLs still say `speechify` until the 8.2 rename. The demo GIF is an HTML-comment placeholder, so nothing broken shows until the owner records `docs/demo.gif`. The Origin line is kept, as recommended.
+  - **Findings status** (definition of done), all fixed:
+    - V1: 0.1 + 0.2
+    - V2: 6.1
+    - V3: the supplied suites were replaced in 1.1, and their real failures are fixed and covered (record toggle and Copied in 4.3/4.4; stop or disconnect without a transcriber and invalid config in 2.4)
+    - V4: 1.1 (the repo name follows in 8.2)
+    - V5, V6: 3.1
+    - V7, V8: 2.3 + 2.4
+    - V9: 4.1
+    - V10: 2.4
+    - V11: 2.5
+    - V12: 1.1, 1.2, 2.3, 3.2
+    - V13: 4.3
 
